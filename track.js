@@ -27,7 +27,19 @@
     '.fbk-p textarea{width:100%;box-sizing:border-box;min-height:90px;border:1px solid #DCDFEA;border-radius:10px;padding:10px;font:15px Figtree,system-ui,sans-serif;color:#1B2150}' +
     '.fbk-a{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}.fbk-a button{min-height:40px;border-radius:10px;padding:0 14px;font:600 15px Figtree,system-ui,sans-serif;cursor:pointer}' +
     '.fbk-s{background:#C8480F;color:#fff;border:0}.fbk-c{background:#fff;color:#1B2150;border:1px solid #DCDFEA}';
+  // Keep the tester's name in links between staging pages, for browsers that block saved data.
+  function tagLinks() {
+    if (t === 'unknown') return;
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      try {
+        var u = new URL(a.getAttribute('href'), location.href);
+        if (u.origin !== location.origin || u.hash && u.pathname === location.pathname) return;
+        u.searchParams.set('t', t); a.setAttribute('href', u.pathname + u.search + u.hash);
+      } catch (e) {}
+    });
+  }
   function init() {
+    tagLinks();
     if (PAGE === 'app') css += '@media(max-width:700px){.fbk-b{bottom:84px}.fbk-p{bottom:140px}}';
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var b = document.createElement('button'); b.type = 'button'; b.className = 'fbk-b'; b.textContent = 'Feedback';
